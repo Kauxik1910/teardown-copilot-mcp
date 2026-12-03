@@ -1,0 +1,41 @@
+{
+  "app_name": "sample-app",
+  "version": "1.0.0",
+  "modules": [
+    {"id": "mod-001", "path": "src/index.js", "name": "index", "size": 1200},
+    {"id": "mod-002", "path": "src/auth/login.js", "name": "login", "size": 3400},
+    {"id": "mod-003", "path": "src/auth/signup.js", "name": "signup", "size": 2100},
+    {"id": "mod-004", "path": "src/dashboard/main.js", "name": "dashboard-main", "size": 5600},
+    {"id": "mod-005", "path": "src/settings/preferences.js", "name": "preferences", "size": 1800},
+    {"id": "mod-006", "path": "src/utils/api-client.js", "name": "api-client", "size": 2200},
+    {"id": "mod-007", "path": "src/legacy/export-handler.js", "name": "legacy-export", "size": 4100}
+  ],
+  "routes": [
+    {"path": "/login", "id": "route-001", "component": "login"},
+    {"path": "/signup", "id": "route-002", "component": "signup"},
+    {"path": "/dashboard", "id": "route-003", "component": "dashboard-main"},
+    {"path": "/settings", "id": "route-004", "component": "preferences"}
+  ],
+  "ipc_channels": [
+    {"channel": "app:get-version", "id": "ipc-001", "direction": "renderer-to-main"},
+    {"channel": "file:open-dialog", "id": "ipc-002", "direction": "renderer-to-main"},
+    {"channel": "file:save", "id": "ipc-003", "direction": "renderer-to-main"}
+  ],
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "electron": "28.0.0",
+    "axios": "1.6.0",
+    "lodash": "4.17.21"
+  },
+  "feature_flags": [
+    {"name": "enable_dark_mode", "key": "dark_mode", "id": "flag-001"},
+    {"name": "enable_export_v1", "key": "export_v1", "id": "flag-002"}
+  ],
+  "api_endpoints": [
+    {"url": "POST /api/auth/login", "id": "api-001"},
+    {"url": "POST /api/auth/signup", "id": "api-002"},
+    {"url": "GET /api/user/profile", "id": "api-003"},
+    {"url": "GET /api/dashboard/data", "id": "api-004"}
+  ]
+}

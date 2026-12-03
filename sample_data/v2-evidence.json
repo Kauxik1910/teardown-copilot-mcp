@@ -1,0 +1,53 @@
+{
+  "app_name": "sample-app",
+  "version": "2.0.0",
+  "modules": [
+    {"id": "mod-001", "path": "src/index.js", "name": "index", "size": 1250},
+    {"id": "mod-002", "path": "src/auth/login.js", "name": "login", "size": 3400},
+    {"id": "mod-003", "path": "src/auth/signup.js", "name": "signup", "size": 2100},
+    {"id": "mod-004", "path": "src/dashboard/main.js", "name": "dashboard-main", "size": 6200},
+    {"id": "mod-005", "path": "src/settings/preferences.js", "name": "preferences", "size": 1800},
+    {"id": "mod-006", "path": "src/utils/api-client.js", "name": "api-client", "size": 2800},
+    {"id": "mod-008", "path": "src/ai/chat-assistant.js", "name": "ai-chat", "size": 7200},
+    {"id": "mod-009", "path": "src/ai/local-inference.js", "name": "ai-local-runner", "size": 4500},
+    {"id": "mod-010", "path": "src/analytics/team-insights.js", "name": "team-insights", "size": 3800}
+  ],
+  "routes": [
+    {"path": "/login", "id": "route-001", "component": "login"},
+    {"path": "/signup", "id": "route-002", "component": "signup"},
+    {"path": "/dashboard", "id": "route-003", "component": "dashboard-main"},
+    {"path": "/settings", "id": "route-004", "component": "preferences"},
+    {"path": "/ai-chat", "id": "route-005", "component": "ai-chat"},
+    {"path": "/team/analytics", "id": "route-006", "component": "team-insights"}
+  ],
+  "ipc_channels": [
+    {"channel": "app:get-version", "id": "ipc-001", "direction": "renderer-to-main"},
+    {"channel": "file:open-dialog", "id": "ipc-002", "direction": "renderer-to-main"},
+    {"channel": "file:save", "id": "ipc-003", "direction": "renderer-to-main"},
+    {"channel": "ai:run-local-inference", "id": "ipc-004", "direction": "renderer-to-main"},
+    {"channel": "ai:stream-response", "id": "ipc-005", "direction": "main-to-renderer"}
+  ],
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "electron": "29.0.0",
+    "axios": "1.7.0",
+    "@anthropic-ai/sdk": "3.1.0",
+    "onnxruntime-node": "1.17.0"
+  },
+  "feature_flags": [
+    {"name": "enable_dark_mode", "key": "dark_mode", "id": "flag-001"},
+    {"name": "enable_ai_chat", "key": "ai_chat", "id": "flag-003"},
+    {"name": "enable_local_ai_mode", "key": "local_ai", "id": "flag-004"},
+    {"name": "enable_team_analytics_v2", "key": "team_analytics_v2", "id": "flag-005"}
+  ],
+  "api_endpoints": [
+    {"url": "POST /api/auth/login", "id": "api-001"},
+    {"url": "POST /api/auth/signup", "id": "api-002"},
+    {"url": "GET /api/user/profile", "id": "api-003"},
+    {"url": "GET /api/dashboard/data", "id": "api-004"},
+    {"url": "POST /api/ai/completions", "id": "api-005"},
+    {"url": "GET /api/team/analytics", "id": "api-006"},
+    {"url": "POST /api/ai/feedback", "id": "api-007"}
+  ]
+}

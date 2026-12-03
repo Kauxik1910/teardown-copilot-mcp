@@ -1,0 +1,4 @@
+{
+  "name": "teardown-copilot",
+  "description": "Exposes Competitive Release Teardown Copilot tools (diff, synthesize, report, run) via MCP."
+}

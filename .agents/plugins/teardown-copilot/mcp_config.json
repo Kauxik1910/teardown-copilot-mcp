@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "teardown-copilot": {
+      "command": "python3",
+      "args": ["-m", "teardown_copilot.mcp_server"]
+    }
+  }
+}
